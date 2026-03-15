@@ -1,0 +1,13 @@
+{
+  "name": "Shopping Prijsvergelijker",
+  "short_name": "Prijscheck",
+  "description": "Vergelijk supermarkt prijzen in België",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#2563EB",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
