@@ -1,6 +1,9 @@
 import SearchBar from '../components/SearchBar';
+import { useShoppingList } from '../context/ShoppingListContext';
 
 export default function HomePage() {
+  const { addItem } = useShoppingList();
+
   return (
     <div>
       <div className="home-hero">
@@ -9,7 +12,7 @@ export default function HomePage() {
           Vind de beste prijzen bij Colruyt, Albert Heijn, Delhaize, Aldi en Carrefour.
           Bespaar op je wekelijkse boodschappen.
         </p>
-        <SearchBar />
+        <SearchBar onSelect={addItem} />
       </div>
 
       <div className="home-features">

@@ -1,11 +1,16 @@
+import ShoppingList from '../components/ShoppingList';
+import SearchBar from '../components/SearchBar';
+import { useShoppingList } from '../context/ShoppingListContext';
+
 export default function ListPage() {
+  const { addItem } = useShoppingList();
+
   return (
     <div className="shopping-list">
       <h2>Mijn Boodschappenlijst</h2>
-      <div className="empty-state">
-        <div className="empty-state-icon">&#128722;</div>
-        <h3>Je lijst is leeg</h3>
-        <p>Zoek producten en voeg ze toe aan je lijst.</p>
+      <SearchBar onSelect={addItem} />
+      <div style={{ marginTop: '1.5rem' }}>
+        <ShoppingList />
       </div>
     </div>
   );
