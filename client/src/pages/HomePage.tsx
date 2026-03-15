@@ -1,4 +1,5 @@
 import SearchBar from '../components/SearchBar';
+import AdBanner from '../components/AdBanner';
 import { useShoppingList } from '../context/ShoppingListContext';
 
 export default function HomePage() {
@@ -32,6 +33,8 @@ export default function HomePage() {
           <p>Ontdek welke winkel het goedkoopst is voor jouw specifieke boodschappen.</p>
         </div>
       </div>
+
+      <AdBanner slot="home-bottom" />
     </div>
   );
 }
