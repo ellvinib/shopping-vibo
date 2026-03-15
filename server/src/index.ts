@@ -5,6 +5,7 @@ import dotenv from 'dotenv';
 import productRoutes from './routes/products';
 import shoppingListRoutes from './routes/shoppingList';
 import storeRoutes from './routes/stores';
+import authRoutes from './routes/auth';
 
 dotenv.config();
 
@@ -22,6 +23,7 @@ app.get('/api/health', (_req, res) => {
 app.use('/api/products', productRoutes);
 app.use('/api/shopping-list', shoppingListRoutes);
 app.use('/api/stores', storeRoutes);
+app.use('/api/auth', authRoutes);
 
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
