@@ -7,6 +7,7 @@ import ListPage from './pages/ListPage';
 import OptimizePage from './pages/OptimizePage';
 import StoresPage from './pages/StoresPage';
 import LoginPage from './pages/LoginPage';
+import PricingPage from './pages/PricingPage';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -29,6 +30,7 @@ function App() {
               <Route path="/list/optimize" element={<OptimizePage />} />
               <Route path="/stores" element={<StoresPage />} />
               <Route path="/login" element={<LoginPage />} />
+              <Route path="/pricing" element={<PricingPage />} />
             </Routes>
           </Layout>
         </BrowserRouter>
