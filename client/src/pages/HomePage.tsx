@@ -1,3 +1,5 @@
+import SearchBar from '../components/SearchBar';
+
 export default function HomePage() {
   return (
     <div>
@@ -7,6 +9,7 @@ export default function HomePage() {
           Vind de beste prijzen bij Colruyt, Albert Heijn, Delhaize, Aldi en Carrefour.
           Bespaar op je wekelijkse boodschappen.
         </p>
+        <SearchBar />
       </div>
 
       <div className="home-features">
