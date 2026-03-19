@@ -1,0 +1,130 @@
+# Shopping-VIBO — Paperclip.ing Company Configuration
+# https://paperclip.ing/
+
+name: shopping-vibo
+display_name: "Shopping-VIBO"
+mission: >
+  De goedkoopste boodschappenervaring voor elke Belg mogelijk maken door
+  realtime prijsvergelijking over alle grote supermarktketens, met slimme
+  optimalisatie en een naadloze gebruikerservaring.
+
+# Organisatiestructuur
+org_chart:
+  ceo:
+    role: "Project Lead"
+    description: "Overzicht houden over alle teams, prioriteiten stellen, roadmap beheren"
+    reports_to: board
+    agent: claude-code
+    budget_monthly: 50
+
+  teams:
+    - name: frontend
+      lead:
+        role: "Frontend Lead"
+        description: "React UI development, UX/UI design, component library"
+        reports_to: ceo
+        agent: claude-code
+        budget_monthly: 30
+      members:
+        - role: "UI Developer"
+          description: "Componenten bouwen, pagina's implementeren, styling"
+          agent: claude-code
+          budget_monthly: 20
+
+    - name: backend
+      lead:
+        role: "Backend Lead"
+        description: "API development, database design, services"
+        reports_to: ceo
+        agent: claude-code
+        budget_monthly: 30
+      members:
+        - role: "Scraper Engineer"
+          description: "Web scrapers onderhouden, data pipeline, matching"
+          agent: claude-code
+          budget_monthly: 25
+        - role: "DevOps Engineer"
+          description: "CI/CD, Docker, deployment, monitoring"
+          agent: claude-code
+          budget_monthly: 15
+
+    - name: quality
+      lead:
+        role: "QA Lead"
+        description: "Testing strategie, code reviews, kwaliteitsbewaking"
+        reports_to: ceo
+        agent: claude-code
+        budget_monthly: 20
+
+# Doelen hiërarchie
+goals:
+  - id: G1
+    name: "MVP Launch"
+    description: "Volledig werkende prijsvergelijker live voor eindgebruikers"
+    priority: critical
+    target_date: "2026-04-30"
+    sub_goals:
+      - id: G1.1
+        name: "Payment Integration"
+        description: "Stripe integratie voor premium abonnementen"
+        assigned_to: backend
+        status: not_started
+
+      - id: G1.2
+        name: "PWA Compleet"
+        description: "Service worker, offline support, push notifications"
+        assigned_to: frontend
+        status: in_progress
+
+      - id: G1.3
+        name: "Scraper Stabiliteit"
+        description: "Alle 5 scrapers betrouwbaar + error recovery"
+        assigned_to: backend
+        status: in_progress
+
+      - id: G1.4
+        name: "Admin Panel"
+        description: "Product matching review interface"
+        assigned_to: frontend
+        status: not_started
+
+      - id: G1.5
+        name: "E2E Tests"
+        description: "Playwright end-to-end test suite"
+        assigned_to: quality
+        status: not_started
+
+  - id: G2
+    name: "Growth & Monetization"
+    description: "Gebruikersgroei en revenue generatie"
+    priority: high
+    target_date: "2026-06-30"
+    sub_goals:
+      - id: G2.1
+        name: "SEO & Performance"
+        description: "SSR, meta tags, Lighthouse score > 90"
+        assigned_to: frontend
+
+      - id: G2.2
+        name: "Ad Integration"
+        description: "Google AdSense of vergelijkbare ad provider"
+        assigned_to: backend
+
+      - id: G2.3
+        name: "Analytics"
+        description: "Gebruikersgedrag tracking, conversie funnels"
+        assigned_to: backend
+
+# Heartbeat configuratie
+heartbeat:
+  schedule: "0 9 * * 1-5"  # Werkdagen 09:00
+  actions:
+    - check_scraper_health
+    - review_open_tickets
+    - update_progress_report
+
+# Kosten limieten
+budget:
+  monthly_total: 190
+  alert_threshold: 80  # procent
+  auto_pause: true
